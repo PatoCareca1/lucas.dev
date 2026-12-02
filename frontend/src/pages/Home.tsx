@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import FeatureCard from '../components/FeatureCard';
 import ProfilePicture from '../components/ProfilePicture';
 
-import WelcomeModal from '../components/WelcomeModal';
 import SkillsMatrix from '../components/SkillsMatrix';
 import Timeline from '../components/Timeline';
 import BeyondTheCode from '../components/BeyondTheCode';
@@ -40,7 +39,6 @@ const Home: React.FC = () => {
 
     return (
         <div className="min-h-[calc(100vh-8rem)] relative">
-            <WelcomeModal />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
 
@@ -53,7 +51,7 @@ const Home: React.FC = () => {
                         initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
                         className="flex-1 text-center md:text-left"
                     >
-                        <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-manjaro-green to-teal-400 mb-4 tracking-tight">
+                        <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-manjaro-green to-teal-600 dark:to-teal-400 mb-4 tracking-tight">
                             {t('home.greeting')}
                         </h1>
                         <h2 className="text-xl md:text-2xl font-semibold text-gray-800 dark:text-gray-200 mb-5 drop-shadow-sm">
@@ -79,7 +77,7 @@ const Home: React.FC = () => {
                         <div className='flex flex-wrap justify-center md:justify-start gap-3 mt-8'>
                             <button
                                 onClick={() => document.getElementById('featured-projects')?.scrollIntoView({ behavior: 'smooth' })}
-                                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-manjaro-green text-white font-bold text-sm hover:bg-manjaro-green/90 hover:scale-[1.02] transition-all duration-200 shadow-md shadow-manjaro-green/20"
+                                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-manjaro-green text-white dark:text-slate-900 font-bold text-sm hover:bg-manjaro-green/90 hover:scale-[1.02] transition-all duration-200 shadow-md shadow-manjaro-green/20"
                             >
                                 {t('home.cta_projects')}
                                 <ArrowRight size={16} />

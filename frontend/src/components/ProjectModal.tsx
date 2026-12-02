@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { X, Target, Server, Award, Code2, ExternalLink, Github } from 'lucide-react';
-import chibiPro from '../assets/chibi_senior.png';
-import chibiYoung from '../assets/chibi_young.png';
-import hackathonImg from '../assets/hackathon.png';
+import chibiPro from '../assets/chibi_senior.webp';
+import chibiYoung from '../assets/chibi_young.webp';
+import hackathonImg from '../assets/hackathon.webp';
 
 interface ProjectModalProps {
     projectKey: string | null;
@@ -193,7 +193,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ projectKey, onClose }) => {
                                                 hover:scale-[1.03] transition-all duration-200 backdrop-blur-sm"
                                         >
                                             <Github size={16} />
-                                            Ver Código-fonte
+                                            {t('projects.view_source')}
                                         </a>
                                     )}
                                 </div>
@@ -290,7 +290,7 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ projectKey, onClose }) => {
                                 {/* Main Image (if Crowdless) */}
                                 {projectKey === 'crowdless' && (
                                     <div className="rounded-2xl overflow-hidden shadow-md border border-slate-200 dark:border-slate-800 my-6">
-                                        <img src={hackathonImg} alt="Hackathon Certificate" className="w-full h-auto object-cover" />
+                                        <img src={hackathonImg} alt="Hackathon Certificate" width={1000} height={705} loading="lazy" decoding="async" className="w-full h-auto object-cover" />
                                     </div>
                                 )}
 

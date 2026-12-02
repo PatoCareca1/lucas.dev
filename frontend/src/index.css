@@ -3,6 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  /* Verde de ação: #1A7F3C no claro (5,07:1 com branco), #35bf5c no escuro (8,25:1 no fundo). */
+  :root {
+    --manjaro-green: 26 127 60;
+  }
+
+  .dark,
+  .accent-on-dark {
+    --manjaro-green: 53 191 92;
+  }
+
   body {
     @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300;
   }

@@ -1,11 +1,11 @@
 import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Trophy } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import ProjectModal from './ProjectModal';
-// @ts-ignore
-import crowdlessCert from '../assets/hackathon.png';
+import crowdlessCert from '../assets/hackathon.webp';
 
 
 
@@ -203,6 +203,10 @@ const CertificateImage: React.FC = () => {
         <img
             src={crowdlessCert}
             alt="Certificado Crowdless Hackathon"
+            width={1000}
+            height={705}
+            loading="lazy"
+            decoding="async"
             onError={() => setImgError(true)}
             className="w-full h-auto rounded-xl shadow-md border border-slate-200 dark:border-slate-700/50 object-cover"
         />
@@ -211,7 +215,7 @@ const CertificateImage: React.FC = () => {
 
 interface CarouselCardProps {
     projectKey: string;
-    t: any;
+    t: TFunction;
 }
 
 const CarouselCard: React.FC<CarouselCardProps> = ({ projectKey, t }) => {

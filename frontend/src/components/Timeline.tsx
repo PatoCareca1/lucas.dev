@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Briefcase, GraduationCap, Trophy } from 'lucide-react';
-import chibiSenior from '../assets/chibi_senior.png';
-import chibiYoung from '../assets/chibi_young.png';
+import chibiSenior from '../assets/chibi_senior.webp';
+import chibiYoung from '../assets/chibi_young.webp';
 
 
 
@@ -13,18 +13,25 @@ interface InfoCard {
 
 interface TimelineRow {
     year: string;
+    /** Chave em timeline.periods.* para períodos que precisam de tradução (ex.: "Atual"/"Present"). */
+    periodKey?: string;
     experience?: InfoCard;
     education?: InfoCard;
 }
 
 const timelineData: TimelineRow[] = [
+    { year: 'out/2026 — Atual', periodKey: 'amentoria', experience: { key: 'amentoria' } },
     { year: '2026', education: { key: 'ufrn' } },
-    { year: '2025 — Atual', experience: { key: 'sethas' } },
+    { year: '2025 — out/2026', periodKey: 'sethas', experience: { key: 'sethas' } },
     { year: '2023 — 2024', experience: { key: '4pump' } },
     { year: '2022', education: { key: 'uern' } },
     { year: '2021', experience: { key: 'searh' }, education: { key: 'hackathon' } },
     { year: '2016', education: { key: 'ifba' } },
 ];
+
+// Se uma chave faltar em um idioma, o i18next devolve uma string; nunca chamar .map nela.
+const asList = (value: unknown): string[] =>
+    Array.isArray(value) ? (value as string[]) : [];
 
 // ─── Deep Dive Renderer ───────────────────────────────────────────────────────
 
@@ -32,14 +39,15 @@ const DeepDiveContent: React.FC<{ eventKey: string }> = ({ eventKey }) => {
     const { t } = useTranslation();
     const basePath = `timeline.events.${eventKey}.deepDive`;
 
-    const responsibilities = t(`${basePath}.responsibilities`, { returnObjects: true }) as string[];
-    const impact = t(`${basePath}.impact`, { returnObjects: true }) as string[];
+    const responsibilities = asList(t(`${basePath}.responsibilities`, { returnObjects: true }));
+    const impact = asList(t(`${basePath}.impact`, { returnObjects: true }));
 
     // Stack is not in JSON directly, but we can pass it down as hardcoded technology tags
     // Or we keep stacks in the component if they are not translation dependent
     // Let's create an external map for stack tags since they're proper nouns.
     const stacksMap: Record<string, string[]> = {
         'ufrn': ['Python', 'React', 'TypeScript'],
+        'amentoria': ['TypeScript', 'Node.js', 'NestJS', 'GraphQL Federation', 'Apollo', 'Prisma', 'PostgreSQL', 'Kafka', 'Redis + Bull', 'OpenTelemetry', 'React', 'Next.js', 'Tailwind CSS', 'Docker', 'GitLab CI/CD', 'Google Cloud (GKE)'],
         'sethas': ['Python', 'Django', 'PostgreSQL', 'Pandas', 'Linux'],
         '4pump': ['Python', 'React', 'TypeScript', 'PostgreSQL'],
         'searh': ['Windows', 'Linux', 'Redes']
@@ -51,14 +59,14 @@ const DeepDiveContent: React.FC<{ eventKey: string }> = ({ eventKey }) => {
     return (
         <div className="space-y-4 text-sm text-slate-700 dark:text-gray-300 leading-relaxed">
             <div>
-                <span className="block text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-gray-500 mb-1">
+                <span className="block text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-gray-400 mb-1">
                     {t('timeline.labels.context')}
                 </span>
                 <p>{t(`${basePath}.context`)}</p>
             </div>
 
             <div>
-                <span className="block text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-gray-500 mb-1">
+                <span className="block text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-gray-400 mb-1">
                     {t('timeline.labels.responsibilities')}
                 </span>
                 <ul className="list-disc list-inside space-y-1">
@@ -70,7 +78,7 @@ const DeepDiveContent: React.FC<{ eventKey: string }> = ({ eventKey }) => {
 
             {stack.length > 0 && (
                 <div>
-                    <span className="block text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-gray-500 mb-1">
+                    <span className="block text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-gray-400 mb-1">
                         Stack
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -86,16 +94,18 @@ const DeepDiveContent: React.FC<{ eventKey: string }> = ({ eventKey }) => {
                 </div>
             )}
 
-            <div>
-                <span className="block text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-gray-500 mb-1">
-                    {t('timeline.labels.impact')}
-                </span>
-                <ul className="list-disc list-inside space-y-1">
-                    {impact.map((imp, i) => (
-                        <li key={i}>{imp}</li>
-                    ))}
-                </ul>
-            </div>
+            {impact.length > 0 && (
+                <div>
+                    <span className="block text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-gray-400 mb-1">
+                        {t('timeline.labels.impact')}
+                    </span>
+                    <ul className="list-disc list-inside space-y-1">
+                        {impact.map((imp, i) => (
+                            <li key={i}>{imp}</li>
+                        ))}
+                    </ul>
+                </div>
+            )}
 
             {linkLabel && eventKey === 'hackathon' && (
                 <div className="pt-1">
@@ -129,7 +139,7 @@ const EventCard: React.FC<{ data?: InfoCard; type: 'exp' | 'edu' }> = ({ data, t
 
     const isExp = type === 'exp';
     const basePath = `timeline.events.${data.key}`;
-    const highlights = t(`${basePath}.highlights`, { returnObjects: true }) as string[];
+    const highlights = asList(t(`${basePath}.highlights`, { returnObjects: true }));
 
     // Safely check what kind of icon to display depending on the ID
     const Icon = isExp
@@ -165,7 +175,7 @@ const EventCard: React.FC<{ data?: InfoCard; type: 'exp' | 'edu' }> = ({ data, t
             </p>
 
             <div className="mb-4">
-                <span className="block text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-gray-500 mb-2">
+                <span className="block text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-gray-400 mb-2">
                     {t('timeline.labels.highlights')}
                 </span>
                 <ul className="space-y-1">
@@ -186,7 +196,7 @@ const EventCard: React.FC<{ data?: InfoCard; type: 'exp' | 'edu' }> = ({ data, t
                     onClick={() => setExpanded(!expanded)}
                     className={`flex items-center gap-2 text-sm font-bold ${isExp
                         ? 'text-blue-600 dark:text-blue-400'
-                        : 'text-manjaro-green hover:text-green-600'
+                        : 'text-manjaro-green'
                         } transition-opacity hover:opacity-80`}
                 >
                     <ChevronDown
@@ -223,7 +233,7 @@ const Timeline: React.FC = () => {
         <div className="my-16 flex flex-col w-full relative">
             {/* Chibi Tópico (Senior) */}
             <div className="hidden md:block absolute -top-48 right-0 md:right-10 w-48 h-48 md:w-72 md:h-72 z-10 pointer-events-none opacity-90 drop-shadow-md">
-                <img src={chibiSenior} alt="Lucas Senior" className="w-full h-full object-contain" />
+                <img src={chibiSenior} alt="Lucas Senior" width={640} height={427} loading="lazy" decoding="async" className="w-full h-full object-contain" />
             </div>
 
             {/* Table Header (hidden on mobile) */}
@@ -246,11 +256,11 @@ const Timeline: React.FC = () => {
                         {/* Col 1: Período */}
                         <div className="md:w-1/6 flex flex-col items-start pt-4 relative">
                             <span className="inline-block px-3 py-1 bg-white border border-slate-200 shadow-sm dark:shadow-none dark:border-slate-700 dark:bg-slate-800 text-slate-800 dark:text-gray-200 font-bold text-sm tracking-widest rounded-full">
-                                {row.year}
+                                {row.periodKey ? t(`timeline.periods.${row.periodKey}`, row.year) : row.year}
                             </span>
                             {row.education?.key === 'ifba' && (
                                 <div className="hidden md:block mt-8 pointer-events-none opacity-90 drop-shadow-md">
-                                    <img src={chibiYoung} alt="Lucas Young" className="w-[200px] h-[200px] md:w-[300px] md:h-[300px] max-w-none object-contain -ml-8 md:-ml-12" />
+                                    <img src={chibiYoung} alt="Lucas Young" width={612} height={408} loading="lazy" decoding="async" className="w-[200px] h-[200px] md:w-[300px] md:h-[300px] max-w-none object-contain -ml-8 md:-ml-12" />
                                 </div>
                             )}
                         </div>

@@ -23,4 +23,9 @@ i18n
         }
     });
 
+// Mantém <html lang> coerente com o idioma ativo (WCAG 3.1.1).
+i18n.on('languageChanged', (lng) => {
+    document.documentElement.lang = lng.startsWith('pt') ? 'pt-BR' : 'en';
+});
+
 export default i18n;

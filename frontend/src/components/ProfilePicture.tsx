@@ -8,7 +8,7 @@ interface ProfilePictureProps {
 
 const ProfilePicture: React.FC<ProfilePictureProps> = ({ src, alt = "Lucas Profile" }) => {
     // Use Vite's asset handling for the placeholder
-    const imageSrc = src || new URL('../assets/Perfil.jpg', import.meta.url).href;
+    const imageSrc = src || new URL('../assets/perfil.webp', import.meta.url).href;
 
     return (
         <motion.div
@@ -26,6 +26,10 @@ const ProfilePicture: React.FC<ProfilePictureProps> = ({ src, alt = "Lucas Profi
                 <img
                     src={imageSrc}
                     alt={alt}
+                    width={512}
+                    height={683}
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-cover"
                 />
             </div>

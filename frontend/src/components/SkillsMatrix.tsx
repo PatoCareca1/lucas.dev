@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Star } from 'lucide-react';
-import chibiCoding from '../assets/chibi_stacks.png';
+import chibiCoding from '../assets/chibi_stacks.webp';
 
 interface Skill {
     key: string;
@@ -12,6 +12,7 @@ interface Skill {
 const hardSkills: Skill[] = [
     { key: 'python', level: 5 },
     { key: 'api', level: 4 },
+    { key: 'graphql', level: 3 },
     { key: 'postgres', level: 4 },
     { key: 'etl', level: 4 },
     { key: 'docker', level: 4 },

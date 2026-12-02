@@ -186,7 +186,7 @@ const TerminalModal: React.FC<TerminalModalProps> = ({ isOpen, onClose }) => {
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div className="accent-on-dark fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
             <div
                 className="w-full max-w-3xl h-[60vh] bg-terminal-bg border border-terminal-border rounded-lg shadow-2xl flex flex-col overflow-hidden font-mono"
                 onClick={() => inputRef.current?.focus()}

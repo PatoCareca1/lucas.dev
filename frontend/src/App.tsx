@@ -1,9 +1,8 @@
 import { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import Labs from './pages/Labs';
 import Projects from './pages/Projects';
 import ProjectDetails from './pages/ProjectDetails';
 
@@ -25,9 +24,11 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="labs" element={<Labs />} />
+          {/* Labs dependia de um backend que não está publicado: redireciona para Projetos. */}
+          <Route path="labs" element={<Navigate to="/projects" replace />} />
           <Route path="projects" element={<Projects />} />
           <Route path="projects/:slug" element={<ProjectDetails />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
     </ThemeProvider>

@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ArrowRight, Layers } from 'lucide-react';
 import ProjectModal from '../components/ProjectModal';
+import { projectKeys } from '../data/projects';
 
-const projectKeys = ['sapo', 'plp', 'prp', 'cineReserve', 'crowdless', 'miniShell', 'fitTrack'];
 
 // Gradient accents per project for visual variety
 const cardAccents: Record<string, string> = {
@@ -34,7 +34,7 @@ const Projects: React.FC = () => {
                 >
                     <div className="inline-flex items-center gap-3 mb-4">
                         <Layers className="text-manjaro-green" size={32} />
-                        <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-manjaro-green to-teal-400">
+                        <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-manjaro-green to-teal-600 dark:to-teal-400">
                             {t('projects.title')}
                         </h1>
                     </div>

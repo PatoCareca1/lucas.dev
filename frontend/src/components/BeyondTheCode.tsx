@@ -1,10 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import gymPhoto from '../assets/gym.jpeg';
-import setupPhoto from '../assets/setup.png';
-import carbonara from '../assets/Carbonara.jpeg';
-import livros from '../assets/Livros.jpeg';
+import gymPhoto from '../assets/gym.webp';
+import setupPhoto from '../assets/setup.webp';
+import carbonara from '../assets/carbonara.webp';
+import livros from '../assets/livros.webp';
 
 const defaultImageClass = "w-full sm:w-48 md:w-64 aspect-square bg-gray-200 dark:bg-slate-800 rounded-3xl overflow-hidden relative shadow-lg group border border-slate-200 dark:border-slate-700 shrink-0";
 const cardClass = "flex flex-col sm:flex-row items-center gap-8 bg-white/95 dark:bg-slate-900/40 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-700/50 hover:border-manjaro-green/40 transition-colors shadow-lg dark:shadow-none";
@@ -52,7 +52,7 @@ const BeyondTheCode: React.FC = () => {
                     >
                         <div className={defaultImageClass}>
                             {block.image ? (
-                                <img src={block.image} alt={block.imageAlt} className="w-full h-full object-cover" />
+                                <img src={block.image} alt={block.imageAlt} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                             ) : (
                                 <div className="w-full h-full bg-slate-800 flex items-center justify-center">
                                     <span className="text-slate-500">{block.placeholderIcon}</span>

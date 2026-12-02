@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        'manjaro-green': '#35bf5c',
+        'manjaro-green': 'rgb(var(--manjaro-green) / <alpha-value>)',
         'terminal-bg': '#0f1419',
         'terminal-border': '#2d333b',
       }
