@@ -4,3 +4,7 @@ __pycache__/
 venv/
 .env
 db.sqlite3
+# Logs e bancos locais
+dev.log
+*.log
+*.sqlite3
